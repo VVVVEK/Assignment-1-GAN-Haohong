@@ -1,0 +1,40 @@
+seed: 42
+env:
+  width: 11
+  height: 11
+  max_steps: 220
+  bomb_timer: 3
+  blast_range: 2
+  crate_density: 0.35
+rewards:
+  step: -0.2
+  invalid_action: -15.0
+  stay_penalty: -1.0
+  crate_destroy: 40.0
+  hit_enemy: 850.0
+  win: 500.0
+  lose: -250.0
+  timeout: -150.0
+  approach_enemy: 0.85
+  approach_crate: 0.35
+  approach_safe: 5.0
+  danger_zone: -3.5
+agent:
+  hidden_sizes:
+  - 512
+  - 256
+  - 128
+  gamma: 0.98
+  learning_rate: 0.00025
+  batch_size: 512
+  replay_size: 50000
+  min_replay_size: 1000
+  target_update_interval: 1000
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.9992
+training:
+  episodes: 10000
+  max_steps_per_episode: 220
+  log_interval: 50
+  rolling_window: 40
